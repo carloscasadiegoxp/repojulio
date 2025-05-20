@@ -1,0 +1,21 @@
+.phrase-card {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 16px;
+  margin: 16px;
+  text-align: center;
+  width: 200px; /* Or a width that you think is appropriate */
+  box-shadow: 2px 2px 8px rgba(0,0,0,0.1);
+}
+
+.phrase-card img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 4px;
+  margin-top: 10px;
+}
+
+.phrase-card h2 {
+  font-size: 1.2em;
+  color: #333;
+}
