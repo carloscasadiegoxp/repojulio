@@ -1,0 +1,58 @@
+.scene {
+  width: 100%;
+  height: 250px;
+  perspective: 1000px;
+}
+
+.card {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.card.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.card__face {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden; /* Safari */
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+}
+
+.card__face--front {
+  background-color: var(--card-bg);
+  color: var(--text-color);
+}
+
+.card__face--back {
+  background: linear-gradient(135deg, #fbc2eb 0%, #a6c1ee 100%);
+  color: var(--text-color);
+  transform: rotateY(180deg);
+}
+
+.card__face h2 {
+  font-size: 2rem;
+  padding: 1rem;
+  margin: 0;
+  text-align: center;
+}
+
+/* Remove default component styles if any */
+.phrase-card {
+  /* This class is from the old structure, we can clear it or remove it from the JS */
+  display: none;
+}
