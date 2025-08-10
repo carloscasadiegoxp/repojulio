@@ -1,34 +1,50 @@
+import React, { useState, useEffect } from 'react';
 import './App.css';
 import PhraseCard from './PhraseCard';
 
 function App() {
+  // Step 3: Improve card content with translations
   const phrases = [
-    { id: 1, text: "Good morning!", image: "images/good_morning.png" },
-    { id: 2, text: "Good afternoon!", image: "images/good_afternoon.png" },
-    { id: 3, text: "Good night!", image: "images/good_night.png" },
-    { id: 4, text: "How are you?", image: "images/how_are_you.png" },
-    { id: 5, text: "I'm fine, thank you.", image: "images/im_fine.png" },
-    { id: 6, text: "Please.", image: "images/please.png" },
-    { id: 7, text: "Thank you.", image: "images/thank_you.png" },
-    { id: 8, text: "You're welcome.", image: "images/youre_welcome.png" },
-    { id: 9, text: "Can you help me, please?", image: "images/can_you_help.png" },
-    { id: 10, text: "I love you.", image: "images/i_love_you.png" },
+    { id: 1, english: "Good morning!", spanish: "¡Buenos días!" },
+    { id: 2, english: "Good afternoon!", spanish: "¡Buenas tardes!" },
+    { id: 3, english: "Good night!", spanish: "¡Buenas noches!" },
+    { id: 4, english: "How are you?", spanish: "¿Cómo estás?" },
+    { id: 5, english: "I'm fine, thank you.", spanish: "Estoy bien, gracias." },
+    { id: 6, english: "Please.", spanish: "Por favor." },
+    { id: 7, english: "Thank you.", spanish: "Gracias." },
+    { id: 8, english: "You're welcome.", spanish: "De nada." },
+    { id: 9, english: "Can you help me, please?", spanish: "¿Puedes ayudarme, por favor?" },
+    { id: 10, english: "I love you.", spanish: "Te quiero." },
   ];
+
+  const [currentCardIndex, setCurrentCardIndex] = useState(0);
+
+  const showNextCard = () => {
+    const randomIndex = Math.floor(Math.random() * phrases.length);
+    setCurrentCardIndex(randomIndex);
+  };
+
+  // Show the first card on initial render
+  useEffect(() => {
+    showNextCard();
+  }, []);
 
   return (
     <div className="App-container">
       <header className="App-header">
-        <h1>English Phrases</h1>
+        <h1>English Phrase Flashcards</h1>
+        <p>Click the card to flip it!</p>
       </header>
-      <div className="phrases-list">
-        {phrases.map(phrase => (
-          <PhraseCard
-            key={phrase.id}
-            phrase={phrase.text}
-            imageSrc={phrase.image}
-          />
-        ))}
+      <div className="flashcard-container">
+        <PhraseCard
+          key={phrases[currentCardIndex].id}
+          front={phrases[currentCardIndex].english}
+          back={phrases[currentCardIndex].spanish}
+        />
       </div>
+      <button className="next-btn" onClick={showNextCard}>
+        Next Phrase
+      </button>
     </div>
   );
 }
